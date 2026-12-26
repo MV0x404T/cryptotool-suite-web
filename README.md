@@ -109,4 +109,4 @@ python -m unittest discover -s tests -v
 
 ## License
 
-This project is open for educational and personal use. Feel free to explore, learn, and fork it!
+Released under the [MIT License](LICENSE). Feel free to explore, learn, and fork it!
