@@ -141,9 +141,11 @@ function TrailLayer({
 /* --------------------------------- svg frame --------------------------------- */
 export function Svg({ w, h, children, className }: { w: number; h: number; children: ReactNode; className?: string }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={cn('mx-auto block h-auto w-full select-none', className)} style={{ maxWidth: w * 1.2 }}>
-      {children}
-    </svg>
+    <div className="svg-scroll">
+      <svg viewBox={`0 0 ${w} ${h}`} className={cn('mx-auto block h-auto w-full select-none', className)} style={{ maxWidth: w * 1.2 }}>
+        {children}
+      </svg>
+    </div>
   );
 }
 

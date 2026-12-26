@@ -124,7 +124,7 @@ export function Sidebar({ c }: { c: Controller }) {
           })}
         </nav>
 
-        <div className="mt-5 rounded-xl border border-line bg-bg/50 p-3">
+        <div className="mt-5 hidden rounded-xl border border-line bg-bg/50 p-3 lg:block">
           <div className="eyebrow mb-1.5">{s.shortcuts}</div>
           <div className="mono flex flex-wrap gap-1.5 text-[10.5px] text-mute">
             <kbd className="rounded border border-line px-1.5 py-0.5 text-a1">→</kbd> {s.scNext}

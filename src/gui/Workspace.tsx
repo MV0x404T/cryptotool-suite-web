@@ -94,7 +94,12 @@ export function Workspace({ c }: { c: Controller }) {
           </div>
         </div>
       </div>
-      <div key={`${c.algoId}-${c.cur.step}`} className={cn('anim-in relative flex-1 overflow-hidden', c.finished && 'fx-success-burst rounded-xl')}>
+      <div className="mb-1.5 flex justify-end lg:hidden">
+        <span className="mono rounded-full border border-a1/30 bg-a1/10 px-2.5 py-0.5 text-[10px] font-semibold text-a1">
+          Swipe diagram ↔
+        </span>
+      </div>
+      <div key={`${c.algoId}-${c.cur.step}`} className={cn('anim-in relative flex-1 overflow-x-auto overflow-y-hidden lg:overflow-hidden', c.finished && 'fx-success-burst rounded-xl')}>
         <div className="step-sweep" />
         <Body c={c} />
       </div>

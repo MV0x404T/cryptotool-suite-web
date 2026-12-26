@@ -7,6 +7,7 @@ import { RightPanel } from './gui/RightPanel';
 import { Sidebar } from './gui/Sidebar';
 import { TopBar } from './gui/TopBar';
 import { Workspace } from './gui/Workspace';
+import { Icon } from './gui/Icon';
 import { useController } from './gui/useController';
 import type { CSSProperties } from 'react';
 
@@ -54,8 +55,27 @@ export default function App() {
             </div>
           </div>
         </div>
+        {c.section === 'algo' && (
+          <nav className="mobile-dock lg:hidden" aria-label="Mobile playback controls">
+            <button className="btn btn-primary" onClick={c.start} disabled={c.playing} aria-label="Start">
+              <Icon name="play" size={14} />Start
+            </button>
+            <button className="btn btn-icon-only" onClick={c.back} disabled={!c.started} aria-label="Previous step">
+              <Icon name="back" size={15} />
+            </button>
+            <button className="btn" onClick={c.next} disabled={c.finished && !c.playing} aria-label="Next step">
+              <Icon name="next" size={14} />Next
+            </button>
+            <button className="btn btn-icon-only" onClick={c.pause} disabled={!c.playing} aria-label="Pause">
+              <Icon name="pause" size={15} />
+            </button>
+            <button className="btn btn-icon-only" onClick={c.reset} disabled={!c.started} aria-label="Reset">
+              <Icon name="reset" size={15} />
+            </button>
+          </nav>
+        )}
         {showRestore && (
-          <div className="fixed bottom-4 left-4 z-50 flex items-center gap-2">
+          <div className="fixed bottom-20 left-4 z-50 flex items-center gap-2 lg:bottom-4">
             {!c.layout.sidebar.visible && (
               <button className="btn btn-primary !text-[11px] shadow-lg" onClick={() => c.setPanelVisible('sidebar', true)}>
                 Show Sidebar
