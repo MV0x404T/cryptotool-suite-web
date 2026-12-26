@@ -448,25 +448,16 @@ html[data-fx_auroraDrift='1'] .app-bg {
 
 /* ------------------------------------------- mobile-only layout (< 1024px) */
 /* Desktop (>= 1024px) is completely untouched. */
-.svg-scroll { display: contents; }
-
 @media (max-width: 1023px) {
+  html, body {
+    overflow-x: hidden;
+  }
   .app-bg {
     padding-bottom: 78px;
   }
-  .svg-scroll {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 8px;
-    scrollbar-width: thin;
-  }
-  .svg-scroll > svg {
-    min-width: 680px;
-    max-width: none !important;
-    width: 100%;
+  .workspace-main {
+    padding: 12px 10px !important;
+    scroll-margin-top: 8px;
   }
   .scrub {
     height: 28px;

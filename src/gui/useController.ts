@@ -125,6 +125,15 @@ export function useController() {
   const finished = atEnd(pos);
 
   /* ------------------------------ navigation ------------------------------ */
+  const scrollToWorkspace = useCallback(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('step-visualizer') ?? document.querySelector('main');
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, []);
+
   const advance = useCallback(() => {
     setPos((p) => {
       if (!p) return { step: 0, frame: 0 };
@@ -141,7 +150,8 @@ export function useController() {
     setPos(last);
     setFlash((f) => f + 1);
     play('done');
-  }, [last]);
+    scrollToWorkspace();
+  }, [last, scrollToWorkspace]);
 
   const start = useCallback(() => {
     setSection('algo');
@@ -149,15 +159,17 @@ export function useController() {
     play('click');
     setPos((p) => (!p || (p.step === last.step && p.frame === last.frame) ? { step: 0, frame: 0 } : p));
     setPlaying(true);
-  }, [instant, last]);
+    scrollToWorkspace();
+  }, [instant, last, scrollToWorkspace]);
 
   const pause = useCallback(() => setPlaying(false), []);
   const next = useCallback(() => {
     setSection('algo');
     setPlaying(false);
     if (instantRef.current) { instant(); return; }
+    if (!pos) scrollToWorkspace();
     advance();
-  }, [advance, instant]);
+  }, [advance, instant, pos, scrollToWorkspace]);
   const back = useCallback(() => {
     setPlaying(false);
     setPos((p) => {
@@ -221,11 +233,6 @@ export function useController() {
 
   /* ------------------------------ setters ------------------------------ */
   const setKey = useCallback((v: string) => setKeys((k) => ({ ...k, [algoId]: v })), [algoId]);
-  const scrollToWorkspace = useCallback(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      requestAnimationFrame(() => document.querySelector('main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-    }
-  }, []);
   const selectAlgo = useCallback((id: AlgoId) => {
     setAlgoId(id); setSection('algo'); setPlaying(false); play('click'); scrollToWorkspace();
   }, [scrollToWorkspace]);
