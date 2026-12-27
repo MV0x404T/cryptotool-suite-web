@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import { bin8, hex2 } from '../algorithms/bits';
 import { deriveRsaPrimes } from '../algorithms/rsa';
 import { deriveDhParams } from '../algorithms/dh';
 import { cn } from './context';
+import { useSlidingPill } from './effects';
 import { STR } from './i18n';
 import { Icon } from './Icon';
 import { THEMES } from './themes';
@@ -60,6 +62,8 @@ function Field({
 export function TopBar({ c }: { c: Controller }) {
   const algo = c.algo;
   const s = STR.en;
+  const modeSegRef = useRef<HTMLDivElement>(null);
+  const modePill = useSlidingPill(modeSegRef, c.cipherMode, c.fx.slidingPill && !c.reduce && algo.supportsDecrypt);
   const pct = ((c.speed - 0.5) / 3.5) * 100;
   const nextTheme = THEMES[(THEMES.findIndex((t) => t.id === c.theme) + 1) % THEMES.length];
   const rsa = c.algoId === 'rsa' ? deriveRsaPrimes(c.key) : null;
@@ -99,14 +103,27 @@ export function TopBar({ c }: { c: Controller }) {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {algo.supportsDecrypt && (
           <>
-            <div className="seg !rounded-[.65rem] !border-line bg-bg/60 p-[2px]" role="group" aria-label="Cipher mode">
+            <div ref={modeSegRef} className="seg relative !rounded-[.65rem] !border-line bg-bg/60 p-[2px]" role="group" aria-label="Cipher mode">
+              {modePill.ready && (
+                <span
+                  className="fx-pill fx-pill-sm"
+                  aria-hidden="true"
+                  style={{
+                    width: modePill.w,
+                    height: modePill.h,
+                    transform: `translate3d(${modePill.x}px, ${modePill.y}px, 0)`,
+                  }}
+                />
+              )}
               <button
-                className={cn('!rounded-[.5rem] !px-2.5 !py-1.5 !text-[11px]', c.cipherMode === 'encrypt' && 'on')}
+                data-pill-active={c.cipherMode === 'encrypt' ? '1' : undefined}
+                className={cn('relative z-[1] !rounded-[.5rem] !px-2.5 !py-1.5 !text-[11px]', c.cipherMode === 'encrypt' && (modePill.ready ? '!text-a1' : 'on'))}
                 onClick={() => c.setCipherMode('encrypt')}
                 title="Encrypt plaintext into ciphertext"
               >Encrypt</button>
               <button
-                className={cn('!rounded-[.5rem] !px-2.5 !py-1.5 !text-[11px]', c.cipherMode === 'decrypt' && 'on')}
+                data-pill-active={c.cipherMode === 'decrypt' ? '1' : undefined}
+                className={cn('relative z-[1] !rounded-[.5rem] !px-2.5 !py-1.5 !text-[11px]', c.cipherMode === 'decrypt' && (modePill.ready ? '!text-a1' : 'on'))}
                 onClick={() => c.setCipherMode('decrypt')}
                 title="Decrypt ciphertext back to plaintext"
               >Decrypt</button>

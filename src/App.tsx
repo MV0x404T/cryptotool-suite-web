@@ -1,6 +1,6 @@
 // main application shell: wires the algorithm registry (src/algorithms) to the GUI (src/gui).
 import { useEffect, useMemo, useState } from 'react';
-import { AnimCtx, HoverCtx } from './gui/context';
+import { AnimCtx, HoverCtx, cn } from './gui/context';
 import { useEffectsHost } from './gui/effects';
 import { LangCtx } from './gui/i18n';
 import { RightPanel } from './gui/RightPanel';
@@ -35,6 +35,11 @@ export default function App() {
           className="app-bg relative flex min-h-screen flex-col lg:h-screen lg:flex-row lg:overflow-hidden"
           style={{ ['--dur' as string]: `${dur}ms` } as CSSProperties}
         >
+          <div className="fx-orbs" aria-hidden="true">
+            <span className="fx-orb fx-orb-1" />
+            <span className="fx-orb fx-orb-2" />
+            <span className="fx-orb fx-orb-3" />
+          </div>
           <Sidebar c={c} />
           <div className="relative z-10 flex min-w-0 flex-1 flex-col lg:min-h-0">
             <TopBar c={c} />
@@ -42,7 +47,10 @@ export default function App() {
               {showMain && (
                 <main
                   id="step-visualizer"
-                  className="workspace-main panel min-w-0 flex-1 p-4 sm:p-5 lg:min-h-0 lg:overflow-y-auto"
+                  className={cn(
+                    'workspace-main panel min-w-0 flex-1 p-4 sm:p-5 lg:min-h-0 lg:overflow-y-auto',
+                    c.playing && 'fx-live-pulse',
+                  )}
                   style={{ zoom: c.layout.workspace.scale }}
                 >
                   <Workspace c={c} />

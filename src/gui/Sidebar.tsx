@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { ALGORITHMS } from '../algorithms';
 import { cn } from './context';
+import { useSlidingPill } from './effects';
 import { STR } from './i18n';
 import { Icon } from './Icon';
 import type { Controller, Section } from './useController';
@@ -29,6 +30,8 @@ export function Sidebar({ c }: { c: Controller }) {
     return Math.min(1, (pos.step - r.first + (pos.frame + 1) / s.frames) / r.count);
   };
   const activeRef = useRef<HTMLButtonElement>(null);
+  const algoNavRef = useRef<HTMLElement>(null);
+  const pill = useSlidingPill(algoNavRef, c.section === 'algo' ? c.algoId : null, c.fx.slidingPill && !c.reduce);
   useEffect(() => { activeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [curPhase]);
 
   if (!c.layout.sidebar.visible) return null;
@@ -50,13 +53,33 @@ export function Sidebar({ c }: { c: Controller }) {
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
         <div className="eyebrow px-2 pb-1.5 pt-2">{s.algorithms}</div>
-        <nav className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+        <nav ref={algoNavRef} className="relative flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+          {pill.ready && (
+            <span
+              className="fx-pill"
+              aria-hidden="true"
+              style={{
+                width: pill.w,
+                height: pill.h,
+                transform: `translate3d(${pill.x}px, ${pill.y}px, 0)`,
+              }}
+            />
+          )}
           {ALGORITHMS.map((a) => {
             const on = c.section === 'algo' && c.algoId === a.id;
             return (
               <button
-                key={a.id} onClick={() => c.selectAlgo(a.id)}
-                className={cn('fx-tilt group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 text-left transition-all lg:w-full', on ? 'border-a1/60 bg-a1/10 shadow-[0_0_20px_-8px_var(--a1)]' : 'border-transparent hover:border-line hover:bg-panel2/70')}
+                key={a.id}
+                data-pill-active={on ? '1' : undefined}
+                onClick={() => c.selectAlgo(a.id)}
+                className={cn(
+                  'fx-tilt group relative z-[1] flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 text-left transition-all lg:w-full',
+                  on
+                    ? pill.ready
+                      ? 'border-transparent'
+                      : 'border-a1/60 bg-a1/10 shadow-[0_0_20px_-8px_var(--a1)]'
+                    : 'border-transparent hover:border-line hover:bg-panel2/70',
+                )}
               >
                 {on && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-a1 shadow-[0_0_10px_var(--a1)]" />}
                 <span className={cn('grid h-8 w-8 flex-none place-items-center rounded-lg border transition-colors', on ? 'border-a1 bg-a1/20 text-a1' : 'border-line bg-panel2 text-mute group-hover:text-a1')}>

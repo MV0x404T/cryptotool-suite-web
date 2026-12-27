@@ -13,7 +13,7 @@ export function OverviewPanel({ view, started }: { view: OverviewView; started: 
       <div className="panel panel-glow p-3">
         <FlowChart nodes={view.nodes} edges={view.edges} height={view.height} width={view.width} />
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="fx-cascade grid gap-3 md:grid-cols-2">
         {view.info.map((i, k) => (
           <div key={i.label} className="panel fade-up p-3" style={{ ['--dl' as string]: `${k * 90}ms` }}>
             <div className="eyebrow mb-1">{i.label}</div>
@@ -84,7 +84,7 @@ export function FinalPanel({ view }: { view: FinalView }) {
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="fx-cascade grid gap-3 md:grid-cols-2">
         {view.base64 && (
           <div className="panel p-3">
             <div className="eyebrow mb-1">{s.base64}</div>

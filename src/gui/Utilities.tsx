@@ -138,7 +138,7 @@ export function Benchmarks() {
     <div className="mx-auto max-w-3xl">
       <Title icon="bench" title={s.benchTitle} sub={s.benchSub} />
       <button className="btn btn-primary mb-5" onClick={run} disabled={running}><Icon name="bolt" size={14} />{running ? s.running : s.runBench}</button>
-      <div className="space-y-3">
+      <div className="fx-cascade space-y-3">
         {ALGORITHMS.map((a) => {
           const r = res[a.id];
           const w = r ? (Math.log10(r.kbps + 1) / max) * 100 : 0;
@@ -186,7 +186,7 @@ export function SettingsPanel({ c }: { c: Controller }) {
     <div className="mx-auto max-w-3xl">
       <Title icon="settings" title={s.settingsTitle} sub={s.settingsSub} />
       <div className="eyebrow mb-2">{s.theme} ({THEMES.length})</div>
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="fx-cascade mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {THEMES.map((t) => (
           <button
             key={t.id}
@@ -257,8 +257,20 @@ export function SettingsPanel({ c }: { c: Controller }) {
           </button>
         </div>
       </div>
+      <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-a2">Glass &amp; Atmosphere</div>
+      <div className="fx-cascade mb-4 grid gap-2.5 sm:grid-cols-2">
+        {FX_META.filter((f) => f.group === 'glass').map((f) => (
+          <Toggle
+            key={f.id}
+            on={c.fx[f.id]}
+            onChange={(v) => c.setFx(f.id, v)}
+            label={f.label}
+            sub={f.sub}
+          />
+        ))}
+      </div>
       <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-a2">Mouse Effects</div>
-      <div className="mb-4 grid gap-2.5 sm:grid-cols-2">
+      <div className="fx-cascade mb-4 grid gap-2.5 sm:grid-cols-2">
         {FX_META.filter((f) => f.group === 'mouse').map((f) => (
           <Toggle
             key={f.id}
@@ -270,7 +282,7 @@ export function SettingsPanel({ c }: { c: Controller }) {
         ))}
       </div>
       <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-a2">Motion &amp; Transitions</div>
-      <div className="mb-6 grid gap-2.5 sm:grid-cols-2">
+      <div className="fx-cascade mb-6 grid gap-2.5 sm:grid-cols-2">
         {FX_META.filter((f) => f.group === 'motion').map((f) => (
           <Toggle
             key={f.id}
@@ -286,7 +298,7 @@ export function SettingsPanel({ c }: { c: Controller }) {
       )}
 
       <div className="eyebrow mb-2">General</div>
-      <div className="space-y-3">
+      <div className="fx-cascade space-y-3">
         <Toggle on={!c.muted} onChange={() => c.toggleMute()} label={s.soundFx} sub={s.soundFxSub} />
         <Toggle on={c.instantMode} onChange={c.setInstantMode} label={s.instantMode} sub={s.instantModeSub} />
         <Toggle on={c.reduce} onChange={c.setReduce} label={s.reducedMotion} sub={s.reducedMotionSub} />

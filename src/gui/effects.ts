@@ -11,7 +11,13 @@ export type FxId =
   | 'smoothSwitch'
   | 'successBurst'
   | 'magneticButtons'
-  | 'auroraDrift';
+  | 'auroraDrift'
+  | 'frostedGlass'
+  | 'floatingOrbs'
+  | 'slidingPill'
+  | 'shimmerButtons'
+  | 'staggerCascade'
+  | 'liveRunningPulse';
 
 export type FxConfig = Record<FxId, boolean>;
 
@@ -26,16 +32,26 @@ export const DEFAULT_FX: FxConfig = {
   successBurst: true,
   magneticButtons: true,
   auroraDrift: true,
+  frostedGlass: true,
+  floatingOrbs: true,
+  slidingPill: true,
+  shimmerButtons: true,
+  staggerCascade: true,
+  liveRunningPulse: true,
 };
 
 export interface FxMeta {
   id: FxId;
-  group: 'mouse' | 'motion';
+  group: 'glass' | 'mouse' | 'motion';
   label: string;
   sub: string;
 }
 
 export const FX_META: FxMeta[] = [
+  // Glass & Atmosphere
+  { id: 'frostedGlass', group: 'glass', label: 'Frosted Glass & Shine', sub: 'Deeper translucent blur with a crisp top glass edge highlight.' },
+  { id: 'floatingOrbs', group: 'glass', label: 'Floating Neon Orbs', sub: 'Soft blurred color orbs drift behind the frosted glass panels.' },
+  { id: 'auroraDrift', group: 'glass', label: 'Ambient Aurora Drift', sub: 'Slow continuous drift on the background corner glow gradients.' },
   // Mouse-interactive
   { id: 'spotlightBorder', group: 'mouse', label: 'Spotlight Border Glow', sub: 'Panel borders illuminate subtly where the cursor hovers.' },
   { id: 'gridSpotlight', group: 'mouse', label: 'Background Grid Spotlight', sub: 'A soft radial light reveals the background grid around the cursor.' },
@@ -44,10 +60,13 @@ export const FX_META: FxMeta[] = [
   { id: 'clickPulse', group: 'mouse', label: 'Click Pulse Ring', sub: 'A thin neon ring expands and fades on every mouse click.' },
   { id: 'magneticButtons', group: 'mouse', label: 'Magnetic Buttons', sub: 'Primary action buttons subtly pull toward the cursor on hover.' },
   // Motion & transitions
+  { id: 'slidingPill', group: 'motion', label: 'Sliding Glass Pill', sub: 'Active selection indicator glides smoothly between items.' },
+  { id: 'shimmerButtons', group: 'motion', label: 'Liquid Shimmer Buttons', sub: 'A diagonal light sheen sweeps across primary action buttons.' },
+  { id: 'staggerCascade', group: 'motion', label: 'Staggered Card Cascade', sub: 'Cards in Overview, Benchmarks, and Settings enter sequentially.' },
+  { id: 'liveRunningPulse', group: 'motion', label: 'Live Running Pulse', sub: 'Workspace glows with a subtle live pulse during auto-play.' },
   { id: 'textScramble', group: 'motion', label: 'Title Cipher Decode', sub: 'Step titles briefly scramble like decoding text before settling.' },
   { id: 'smoothSwitch', group: 'motion', label: 'Smooth Section Transitions', sub: 'Gentle fade + zoom transitions when switching views and steps.' },
   { id: 'successBurst', group: 'motion', label: 'Success Glow Burst', sub: 'Glow wave and confirmation pulse when encryption or decryption finishes.' },
-  { id: 'auroraDrift', group: 'motion', label: 'Ambient Aurora Drift', sub: 'Slow continuous drift on the background corner glow gradients.' },
 ];
 
 export function loadFx(): FxConfig {
@@ -302,4 +321,40 @@ export function useCipherText(text: string, enabled: boolean, ms = 320): string 
   }, [text, enabled, ms]);
 
   return out;
+}
+
+/** Measures the active child button inside a container for a smooth sliding pill indicator. */
+export function useSlidingPill(
+  containerRef: React.RefObject<HTMLElement | null>,
+  activeKey: string | number | null,
+  enabled: boolean,
+) {
+  const [rect, setRect] = useState<{ x: number; y: number; w: number; h: number; ready: boolean }>({
+    x: 0, y: 0, w: 0, h: 0, ready: false,
+  });
+
+  useEffect(() => {
+    if (!enabled) { setRect((r) => (r.ready ? { ...r, ready: false } : r)); return; }
+    const box = containerRef.current;
+    if (!box) return;
+    const measure = () => {
+      const active = box.querySelector('[data-pill-active="1"]') as HTMLElement | null;
+      if (!active) { setRect((r) => (r.ready ? { ...r, ready: false } : r)); return; }
+      setRect({
+        x: active.offsetLeft,
+        y: active.offsetTop,
+        w: active.offsetWidth,
+        h: active.offsetHeight,
+        ready: true,
+      });
+    };
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
+  }, [containerRef, activeKey, enabled]);
+
+  return rect;
 }
