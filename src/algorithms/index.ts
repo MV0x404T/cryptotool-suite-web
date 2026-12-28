@@ -1,6 +1,7 @@
 // Algorithm registry: the single place where the GUI discovers algorithms.
 import type { AlgoId, AlgoRun, CipherMode, Phase } from './types';
 import { DES_PHASES, runDES } from './des';
+import { AES_PHASES, runAES } from './aes';
 import { SHA1_PHASES, runSHA1 } from './sha1';
 import { RSA_PHASES, runRSA } from './rsa';
 import { DH_PHASES, runDH } from './dh';
@@ -27,6 +28,11 @@ export const ALGORITHMS: AlgoMeta[] = [
     id: 'des', name: 'DES', kind: 'Block cipher · 64-bit', blurb: '16 Feistel rounds',
     usesKey: true, supportsDecrypt: true, keyLabel: 'Key (8 bytes)', keyHint: '8 chars', defaultKey: 'SECRETK!', keyMode: 'free',
     phases: DES_PHASES, run: (p, k, _kt, mode) => runDES(p, k, mode) as AlgoRun,
+  },
+  {
+    id: 'aes', name: 'AES-128', kind: 'Block cipher · 128-bit', blurb: '10 SPN rounds · 4×4',
+    usesKey: true, supportsDecrypt: true, keyLabel: 'Key (16 bytes)', keyHint: '16 chars or hex', defaultKey: 'Thats my Kung Fu', keyMode: 'free',
+    phases: AES_PHASES, run: (p, k, _kt, mode) => runAES(p, k, mode) as AlgoRun,
   },
   {
     id: 'sha1', name: 'SHA-1', kind: 'Hash · 160-bit', blurb: '80 rounds · A B C D E',
@@ -58,6 +64,7 @@ export const ALGORITHMS: AlgoMeta[] = [
 export const getAlgo = (id: AlgoId): AlgoMeta => ALGORITHMS.find((a) => a.id === id)!;
 
 export { desEncryptQuick } from './des';
+export { aesEncryptQuick } from './aes';
 export { sha1Quick } from './sha1';
 export { rsaQuick } from './rsa';
 export { dhQuick } from './dh';

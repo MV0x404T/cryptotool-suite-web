@@ -13,6 +13,7 @@ export function theoryEn(algoId: AlgoId, step: AlgoStep): string | null {
   const v = step.view as Record<string, any>;
   switch (algoId) {
     case 'des': return desTheory(title, v);
+    case 'aes': return aesTheory(title, v);
     case 'sha1': return shaTheory(title, v);
     case 'rsa': return rsaTheory(title, v);
     case 'dh': return dhTheory(title, v);
@@ -189,8 +190,46 @@ function dhTheory(title: string, v: Record<string, any>): string | null {
   return null;
 }
 
+/* ----------------------------------------------------------------- AES-128 */
+function aesTheory(title: string, v: Record<string, any>): string | null {
+  if (title.startsWith('Overview'))
+    return title.includes('Decrypt')
+      ? 'AES-128 decryption reverses every cipher operation using the round keys in reverse order (K10 down to K0): initial AddRoundKey(K10), 9 inverse rounds (InvShiftRows → InvSubBytes → AddRoundKey → InvMixColumns), and a final round 10 without InvMixColumns to recover the original 16-byte plaintext.'
+      : 'AES-128 (Advanced Encryption Standard, FIPS 197) is the modern global symmetric block cipher. It operates on a 128-bit (16-byte) 4×4 State matrix with a 128-bit key across 10 rounds: Key Expansion produces 11 round keys (K0…K10), followed by initial AddRoundKey(K0), 9 full rounds (SubBytes, ShiftRows, MixColumns, AddRoundKey), and final round 10 without MixColumns.';
+  if (title.startsWith('Key Expansion — Initial K0'))
+    return 'Split the original 16-byte key into four 4-byte words (W0…W3), forming round key K0. Every subsequent round key K1…K10 is derived recursively from the previous one using RotWord, SubWord, and the round constant Rcon.';
+  if (title.startsWith('Key Expansion →'))
+    return `Derive round key K${v.round}: take the previous last word W${v.round * 4 - 1}, rotate its bytes left by 1 (RotWord), pass each byte through the AES S-Box (SubWord), XOR the first byte with Rcon[${v.round}], then XOR sequentially with the four words of K${v.round - 1} to produce K${v.round}.`;
+  if (title.startsWith('Load '))
+    return 'Arrange the 16 input bytes into the 4×4 State matrix in column-major order: bytes 0–3 fill column 0, bytes 4–7 fill column 1, bytes 8–11 fill column 2, and bytes 12–15 fill column 3.';
+  if (title.startsWith('Initial AddRoundKey'))
+    return `Before entering the rounds, XOR every byte of the State matrix with the corresponding byte of round key K${v.keyIdx}. This whitens the input with key material right from step zero.`;
+  if (title.includes('InvSubBytes'))
+    return 'InvSubBytes replaces every byte of the State using the Inverse AES S-Box (16×16 lookup table indexed by high nibble = row, low nibble = column), undoing the non-linear SubBytes layer.';
+  if (title.includes('SubBytes'))
+    return 'SubBytes replaces every byte of the State using the non-linear AES S-Box (16×16 lookup table: high nibble selects the row, low nibble selects the column). This confusion step resists differential and linear cryptanalysis.';
+  if (title.includes('InvShiftRows'))
+    return 'InvShiftRows cyclically rotates each row of the State matrix to the right by its row index (0, 1, 2, 3 bytes), reversing ShiftRows.';
+  if (title.includes('ShiftRows'))
+    return 'ShiftRows cyclically rotates each row of the State matrix to the left by its row index: row 0 unchanged, row 1 by 1 byte, row 2 by 2 bytes, row 3 by 3 bytes. This spreads bytes across different columns before MixColumns (diffusion).';
+  if (title.includes('InvMixColumns'))
+    return 'InvMixColumns multiplies each column by the inverse MDS matrix [0E 0B 0D 09; 09 0E 0B 0D; 0D 09 0E 0B; 0B 0D 09 0E] in GF(2⁸) modulo 0x11B, completely inverting MixColumns.';
+  if (title.includes('MixColumns'))
+    return 'MixColumns multiplies each 4-byte column by the fixed MDS matrix [02 03 01 01; 01 02 03 01; 01 01 02 03; 03 01 01 02] in GF(2⁸) modulo 0x11B (x⁸ + x⁴ + x³ + x + 1), where addition is XOR. Every output byte depends on all 4 input bytes of its column.';
+  if (title.includes('AddRoundKey'))
+    return `AddRoundKey XORs each byte of the 4×4 State with the corresponding byte of round key K${v.keyIdx}.`;
+  if (title.startsWith('Final Plaintext'))
+    return 'AES-128 decryption complete! The recovered 16-byte plaintext matches the original input block.';
+  if (title.startsWith('Final Ciphertext'))
+    return 'AES-128 encryption complete! Click Use Output in the top bar to load this ciphertext hex and run decryption with the same 16-byte key.';
+  return null;
+}
+
 /* ------------------------------------------------------------------- notes */
 const NOTES_EN: Record<string, string> = {
+  'AES-128 يعالج كتلة واحدة (16 بايت / 128 بت): تم استخدام أول 16 بايت فقط.': 'AES-128 processes one 128-bit (16-byte) block: only the first 16 bytes were used.',
+  'النص أقصر من 16 بايت: تمت إضافة أصفار (Zero Padding) لإكمال الكتلة.': 'The input is shorter than 16 bytes: zero padding was added to fill the 128-bit block.',
+  'مفتاح AES-128 يجب أن يكون 16 بايت (128 بت): تم القص / الإكمال بأصفار.': 'AES-128 requires a 16-byte (128-bit) key: it was trimmed / zero-padded.',
   'تم اشتقاق المفاتيح السرية (a, b) تلقائياً من النص المدخل. يمكنك كتابة رقمين مثل "6,15" لاختيارهما مباشرة.': 'Private keys (a, b) were derived automatically from the Plaintext input. Enter two numbers like "6,15" to pick them directly.',
   'DES يشفّر كتلة واحدة (64 بت): تم استخدام أول 8 بايت فقط من النص.': 'DES encrypts one 64-bit block: only the first 8 bytes of the text were used.',
   'النص أقصر من 8 بايت: تمت إضافة أصفار (Zero Padding) لإكمال الكتلة.': 'The text is shorter than 8 bytes: zeros (zero padding) were added to complete the block.',

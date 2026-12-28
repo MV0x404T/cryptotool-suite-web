@@ -176,6 +176,7 @@ export type StrKey = keyof (typeof STR)['en'];
 /** Arabic labels for the algorithm registry fields (English comes from the registry itself). */
 export const ALGO_AR: Record<AlgoId, { keyLabel: string; keyHint: string; kind: string }> = {
   des: { keyLabel: 'المفتاح (8 بايت)', keyHint: '8 أحرف', kind: 'تشفير كتلي · 64 بت' },
+  aes: { keyLabel: 'المفتاح (16 بايت)', keyHint: '16 حرفاً', kind: 'تشفير كتلي · 128 بت' },
   sha1: { keyLabel: 'المفتاح (غير مستخدم)', keyHint: 'الهاش بلا مفتاح', kind: 'هاش · 160 بت' },
   rsa: { keyLabel: 'الأوليان p,q / البذرة', keyHint: 'مثال: 61,53', kind: 'غير متماثل · مفتاح عام' },
   dh: { keyLabel: 'المعاملان p,g / البذرة', keyHint: 'مثال: 23,5', kind: 'تبادل مفاتيح · mod p' },

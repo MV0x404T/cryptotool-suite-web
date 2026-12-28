@@ -11,6 +11,7 @@ Learn how classic and modern cryptographic algorithms actually work by watching 
 | Algorithm | Type | Mode | Highlights |
 | --- | --- | --- | --- |
 | **DES** | Symmetric block cipher (64-bit) | Encrypt / Decrypt | Full key schedule (PC-1, circular left shifts, PC-2), IP, 16 Feistel rounds (E, XOR, S-Boxes, P), final swap, IP⁻¹ |
+| **AES-128** | Symmetric block cipher (128-bit) | Encrypt / Decrypt | FIPS 197 Key Expansion (RotWord, SubWord, Rcon), column-major 4×4 State, SubBytes (16×16 S-Box), ShiftRows, MixColumns in GF(2⁸), AddRoundKey (and full inverse rounds) |
 | **SHA-1** | Cryptographic hash (160-bit) | Hash | Message padding, 16 → 80 word schedule, 80 compression rounds across A–E, final digest addition |
 | **RSA** | Asymmetric public-key cipher | Encrypt / Decrypt | Prime checks, `n`, `φ(n)`, `e`, extended Euclidean `d`, square-and-multiply trace with modular ring |
 | **Diffie-Hellman** | Key exchange protocol | Key Exchange | Public `(p, g)` validation, primitive root order, private keys `(a, b)`, channel exchange with Eve, shared secret verification |
@@ -24,7 +25,7 @@ Learn how classic and modern cryptographic algorithms actually work by watching 
 ## Key Features
 
 - **Step-by-Step Animated Visualizer** — Play, pause, step forward/backward, skip phases, scrub the timeline, or adjust animation speed (`0.5x`–`4x`).
-- **Encrypt / Decrypt Mode** — Built-in mode switcher with a one-click **Use Output** button to move output hex directly into the input for round-trip verification (on `DES`, `RSA`, `RC4`, and `ChaCha20`).
+- **Encrypt / Decrypt Mode** — Built-in mode switcher with a one-click **Use Output** button to move output hex directly into the input for round-trip verification (on `DES`, `AES-128`, `RSA`, `RC4`, and `ChaCha20`).
 - **Instant Encrypt / Decrypt Mode** — Jump straight to the final result with a scanline reveal.
 - **Bilingual Theory Panel** — English UI by default, with a compact **EN / عربي** toggle inside the **Theory Explanation** card to translate step explanations and notes.
 - **Live Output & Bit-Origin Hover** — Real-time Hex & Binary previews; hover any bit or byte to trace where it came from.
@@ -84,7 +85,7 @@ python -m unittest discover -s tests -v
 ```text
 ├── src/
 │   ├── algorithms/       # Pure algorithm logic (no GUI code)
-│   │   ├── des.ts  sha1.ts  rsa.ts  dh.ts  rc4.ts  chacha20.ts
+│   │   ├── des.ts  aes.ts  sha1.ts  rsa.ts  dh.ts  rc4.ts  chacha20.ts
 │   │   ├── bits.ts       # Bit/byte/hex/base64 helpers
 │   │   ├── types.ts      # Shared step & run contracts
 │   │   └── index.ts      # Algorithm registry

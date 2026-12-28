@@ -4,6 +4,7 @@ import { cn } from './context';
 import { STR } from './i18n';
 import { useCipherText } from './effects';
 import type { DesView } from '../algorithms/des';
+import type { AesView } from '../algorithms/aes';
 import type { Sha1View } from '../algorithms/sha1';
 import type { RsaView } from '../algorithms/rsa';
 import type { DhView } from '../algorithms/dh';
@@ -11,6 +12,7 @@ import type { Rc4View } from '../algorithms/rc4';
 import type { ChaView } from '../algorithms/chacha20';
 import type { FinalView, OverviewView } from '../algorithms/types';
 import { DesViews } from './views/DesView';
+import { AesViews } from './views/AesView';
 import { Sha1Views } from './views/Sha1View';
 import { RsaViews } from './views/RsaView';
 import { DhViews } from './views/DhView';
@@ -29,6 +31,7 @@ function Body({ c }: { c: Controller }) {
   if (v.kind === 'final') return <FinalPanel view={step.view as FinalView} />;
   switch (c.algoId) {
     case 'des': return <DesViews step={step as AlgoStep<DesView>} frame={frame} />;
+    case 'aes': return <AesViews step={step as AlgoStep<AesView>} frame={frame} />;
     case 'sha1': return <Sha1Views step={step as AlgoStep<Sha1View>} frame={frame} />;
     case 'rsa': return <RsaViews step={step as AlgoStep<RsaView>} frame={frame} />;
     case 'dh': return <DhViews step={step as AlgoStep<DhView>} frame={frame} />;

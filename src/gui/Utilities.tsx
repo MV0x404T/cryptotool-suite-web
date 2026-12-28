@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ALGORITHMS, chachaBlockQuick, desEncryptQuick, dhQuick, rc4Quick, rsaQuick, sha1Quick } from '../algorithms';
+import { ALGORITHMS, aesEncryptQuick, chachaBlockQuick, desEncryptQuick, dhQuick, rc4Quick, rsaQuick, sha1Quick } from '../algorithms';
 import type { AlgoId } from '../algorithms';
 import { bin8, bytesToHex } from '../algorithms/bits';
 import { isPrime } from '../algorithms/rsa';
@@ -44,6 +44,7 @@ export function KeyGenerator({ c }: { c: Controller }) {
   const gen = () => {
     let out: Gen;
     if (target === 'des') out = { target, bytes: rand(8).map(oddParity), note: s.keygenNoteDes, n: count + 1 };
+    else if (target === 'aes') out = { target, bytes: rand(16), note: 'A random 128-bit (16-byte) AES-128 key.', n: count + 1 };
     else if (target === 'rc4') out = { target, bytes: rand(16), note: s.keygenNoteRc4, n: count + 1 };
     else if (target === 'chacha20') out = { target, bytes: rand(32), note: s.keygenNoteChaCha, n: count + 1 };
     else if (target === 'rsa') {
@@ -117,6 +118,7 @@ export function Benchmarks() {
     const k8 = rand(8); const k16 = rand(16); const k32 = rand(32); const n12 = rand(12);
     const tests: [AlgoId, () => void, number][] = [
       ['des', () => desEncryptQuick(k8, k8), 8],
+      ['aes', () => aesEncryptQuick(k16, k16), 16],
       ['sha1', () => sha1Quick(msg), 1024],
       ['rsa', () => rsaQuick(msg.slice(0, 8), '61,53'), 8],
       ['dh', () => dhQuick('23,5'), 4],
@@ -133,7 +135,7 @@ export function Benchmarks() {
   };
 
   const max = Math.max(1, ...Object.values(res).map((r) => Math.log10(r.kbps + 1)));
-  const info: Record<AlgoId, string> = { des: '8-byte block', sha1: '1 KB message', rsa: '8 bytes (small key)', dh: 'key exchange (small p)', rc4: '1 KB stream', chacha20: '64-byte block' };
+  const info: Record<AlgoId, string> = { des: '8-byte block', aes: '16-byte block', sha1: '1 KB message', rsa: '8 bytes (small key)', dh: 'key exchange (small p)', rc4: '1 KB stream', chacha20: '64-byte block' };
   return (
     <div className="mx-auto max-w-3xl">
       <Title icon="bench" title={s.benchTitle} sub={s.benchSub} />

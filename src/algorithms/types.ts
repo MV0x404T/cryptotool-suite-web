@@ -2,7 +2,7 @@
 // Every algorithm returns an AlgoRun: a list of fine-grained steps carrying all the
 // intermediate states needed to animate each micro-operation.
 
-export type AlgoId = 'des' | 'sha1' | 'rsa' | 'dh' | 'rc4' | 'chacha20';
+export type AlgoId = 'des' | 'aes' | 'sha1' | 'rsa' | 'dh' | 'rc4' | 'chacha20';
 export type CipherMode = 'encrypt' | 'decrypt';
 
 export interface Phase {
