@@ -24,7 +24,7 @@ export interface ChaSerializeView { kind: 'serialize'; out: number[]; bytes: num
 export interface ChaXorView { kind: 'xor'; plain: number[]; ks: number[]; cipher: number[] }
 export type ChaView = OverviewView | FinalView | ChaStateView | ChaQrView | ChaAddView | ChaSerializeView | ChaXorView;
 
-const CONST = [0x61707865, 0x3320646e, 0x79622d32, 0x6b206574];
+export const CONST = [0x61707865, 0x3320646e, 0x79622d32, 0x6b206574];
 const GROUPS: ChaGroup[] = ['const', 'const', 'const', 'const', 'key', 'key', 'key', 'key', 'key', 'key', 'key', 'key', 'ctr', 'nonce', 'nonce', 'nonce'];
 
 const le32 = (b: number[], o: number) => ((b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0);
@@ -72,8 +72,8 @@ function quarterRound(s: number[], idx: number[]): { ops: ChaOp[]; state: number
   return lines;
 }
 
-const COLS = [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]];
-const DIAG = [[0, 5, 10, 15], [1, 6, 11, 12], [2, 7, 8, 13], [3, 4, 9, 14]];
+export const COLS = [[0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15]];
+export const DIAG = [[0, 5, 10, 15], [1, 6, 11, 12], [2, 7, 8, 13], [3, 4, 9, 14]];
 
 export function chachaBlockQuick(key32: number[], counter: number, nonce12: number[]): number[] {
   const init = initialState(key32, counter, nonce12);

@@ -4,6 +4,7 @@ import { deriveRsaPrimes } from '../algorithms/rsa';
 import { deriveDhParams } from '../algorithms/dh';
 import { cn } from './context';
 import { useSlidingPill } from './effects';
+import { openAlgorithmReport } from './report';
 import { STR } from './i18n';
 import { Icon } from './Icon';
 import { THEMES } from './themes';
@@ -165,6 +166,29 @@ export function TopBar({ c }: { c: Controller }) {
         </div>
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
+          <button
+            className="btn fx-mag"
+            onClick={() =>
+              openAlgorithmReport({
+                algoId: c.algoId,
+                algoName: algo.name,
+                mode: c.cipherMode,
+                supportsDecrypt: algo.supportsDecrypt,
+                usesKey: algo.usesKey,
+                plainInput: c.plain,
+                plainBytes: c.plainBytes,
+                keyInput: c.key,
+                keyBytes: c.keyBytes,
+                run: c.run,
+                themeId: c.theme,
+                themeName: THEMES.find((t) => t.id === c.theme)?.name,
+              })
+            }
+            title={`Open full bilingual Study Guide & PDF Report for ${algo.name} in a new tab`}
+          >
+            <Icon name="book" size={14} className="text-a1" />
+            <span>Study Guide</span>
+          </button>
           <button className="btn btn-warn fx-mag" onClick={c.instant} title="Skip all steps and show the final result immediately">
             <Icon name="bolt" size={14} />{c.cipherMode === 'decrypt' ? 'Instant Decrypt' : s.instantEncrypt}
           </button>

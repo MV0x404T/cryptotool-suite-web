@@ -28,6 +28,7 @@ Learn how classic and modern cryptographic algorithms actually work by watching 
 - **Encrypt / Decrypt Mode** — Built-in mode switcher with a one-click **Use Output** button to move output hex directly into the input for round-trip verification (on `DES`, `AES-128`, `RSA`, `RC4`, and `ChaCha20`).
 - **Instant Encrypt / Decrypt Mode** — Jump straight to the final result with a scanline reveal.
 - **Bilingual Theory Panel** — English UI by default, with a compact **EN / عربي** toggle inside the **Theory Explanation** card to translate step explanations and notes.
+- **Full Study Guide & PDF Report** — One-click **Study Guide** button in the top bar opens a standalone, professor-style bilingual HTML page (EN + عربي) in a new tab with core concepts, pseudocode, official constants/tables, complete step-by-step trace, **Download HTML**, and **Print / Export PDF**.
 - **Live Output & Bit-Origin Hover** — Real-time Hex & Binary previews; hover any bit or byte to trace where it came from.
 - **14 Built-in Themes** — With a smooth **View Transitions** circular reveal animation (`Midnight Cyan`, `Violet Pulse`, `Emerald Matrix`, `Neon Rose`, `OLED Black`, `Arctic Light`, `Solar Amber`, `Abyssal Ocean`, `Crimson Night`, `Tokyo Night`, `Forest Moss`, `Solarized Dark`, `Nordic Ice`, `Cyber Synth`).
 - **Customizable Layout** — Per-panel **Zoom (`70%`–`130%`)** and **Show / Hide** toggles in **Settings** (persisted in `localStorage`).

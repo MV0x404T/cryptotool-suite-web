@@ -14,7 +14,7 @@ export const SHA1_PHASES: Phase[] = [
 ];
 
 export const H_INIT = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
-const KS = [0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6];
+export const KS = [0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6];
 const FNAMES = ['Ch (B∧C)∨(¬B∧D)', 'Parity B⊕C⊕D', 'Maj (B∧C)∨(B∧D)∨(C∧D)', 'Parity B⊕C⊕D'];
 
 export interface Sha1PaddingView { kind: 'padding'; msg: number[]; padded: number[]; bitLen: number }
